@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QazQueue — Preview</title>
+<style>
+:root{
+  --primary:#2563eb;--dark:#13213f;--bg:#f3f6fb;--card:#fff;--text:#172033;
+  --muted:#667085;--border:#e2e8f0;--success:#198754;--danger:#dc3545;--warning:#d97706
+}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}.hidden{display:none!important}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--primary);color:white}.btn-light{background:white;border:1px solid var(--border)}.btn-danger{background:var(--danger);color:white}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,rgba(37,99,235,.18),transparent 32%),var(--bg)}
+.authbox{width:min(920px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:white;border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(20,40,80,.15)}
+.authhero{padding:52px;background:linear-gradient(145deg,#17336b,#2563eb);color:white;min-height:580px;display:flex;flex-direction:column;justify-content:space-between}
+.authhero h1{font-size:44px;line-height:1.05;margin:30px 0 15px}.authhero p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.6}
+.authpanel{padding:48px;align-self:center}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}.logo{width:42px;height:42px;border-radius:13px;background:var(--primary);color:white;display:grid;place-items:center;font-weight:900}.authhero .logo{background:white;color:var(--primary)}
+.field{display:grid;gap:8px;margin-bottom:16px}.field label{font-weight:700;font-size:14px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d7deea;border-radius:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.demo{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:16px;border-radius:16px;line-height:1.8;font-size:14px}
+.alert{padding:12px 14px;border-radius:10px;margin-bottom:16px}.alert-danger{background:#fff0f2;color:#a61b29;border:1px solid #f3bdc4}.alert-success{background:#e8f8ef;color:#146c43;border:1px solid #b7e5cf}
+.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{height:100vh;position:sticky;top:0;background:var(--dark);color:white;padding:23px 17px;display:flex;flex-direction:column}
+.sidebar .brand{padding:4px 10px 24px}.navtitle{margin:16px 12px 8px;color:#8fa3c8;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:#cad5e9;text-align:left;padding:12px 14px;border-radius:11px;font-weight:700;cursor:pointer}.nav button:hover,.nav button.active{background:rgba(255,255,255,.1);color:white}
+.userbox{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding:18px 10px 4px}.userbox span{display:block;color:#8fa3c8;font-size:13px;margin-top:4px}
+.main{min-width:0}.topbar{height:76px;position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.topbar h1{font-size:22px;margin:0}.content{padding:30px;max-width:1450px;margin:auto}
+.hero{padding:34px;border-radius:22px;background:linear-gradient(125deg,#183b7a,#2563eb);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h2{font-size:34px;margin:0 0 12px}.hero p{color:rgba(255,255,255,.82);line-height:1.6;margin:0;max-width:680px}
+.grid{display:grid;gap:20px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt{margin-top:22px}.card{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 7px 22px rgba(23,32,51,.045)}.cardhead{padding:19px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}.cardhead h3{margin:0}.cardbody{padding:22px}.stat{padding:22px}.stat span{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:34px;margin-top:8px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}th{background:#fafbfc;color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}.pending{background:#fff1c7;color:#8a4b00}.approved{background:#dff6fc;color:#0c5c73}.in_progress{background:#e5edff;color:#1d4ed8}.completed{background:#ddf7e9;color:#146c43}.cancelled{background:#ffe2e6;color:#a61b29}.neutral{background:#eef1f5;color:#475467}
+.page-title{font-size:29px;margin:0 0 6px}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.full{grid-column:1/-1}.empty{padding:45px 20px;text-align:center;color:var(--muted)}
+.ticket{padding:26px;border:2px dashed #b8c8e8;background:#f8fbff;border-radius:18px;text-align:center}.ticketnum{font-size:42px;font-weight:900;color:var(--primary);margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.service{padding:15px;border:1px solid var(--border);border-radius:13px;margin-bottom:10px}.service strong{display:block;margin-bottom:5px}
+@media(max-width:820px){.authbox{grid-template-columns:1fr}.authhero{display:none}.layout{grid-template-columns:1fr}.sidebar{display:none}.grid-2,.grid-3,.grid-4,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.content{padding:18px}.hero{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const roles={admin:"Әкімші",manager:"Менеджер",employee:"Қызметкер",moderator:"Модератор",client:"Клиент"};
+const statuses={pending:"Күтілуде",approved:"Расталды",in_progress:"Қызмет көрсетілуде",completed:"Аяқталды",cancelled:"Бас тартылды"};
+const demoUsers=[
+{id:1,username:"admin",password:"1234",fullName:"Жүйе әкімшісі",role:"admin",active:true},
+{id:2,username:"manager",password:"1234",fullName:"Кезек менеджері",role:"manager",active:true},
+{id:3,username:"employee",password:"1234",fullName:"Қызметкер Айдос",role:"employee",active:true},
+{id:4,username:"moderator",password:"1234",fullName:"Модератор Аружан",role:"moderator",active:true},
+{id:5,username:"daniyar",password:"1234",fullName:"Несіпбай Данияр",role:"client",active:true}
+];
+const demoServices=[
+{id:1,name:"Құжат қабылдау",department:"Халыққа қызмет көрсету",active:true},
+{id:2,name:"Анықтама алу",department:"Ақпарат бөлімі",active:true},
+{id:3,name:"Кеңес алу",department:"Кеңес беру бөлімі",active:true},
+{id:4,name:"Төлем қызметі",department:"Касса",active:true}
+];
+if(!localStorage.getItem("qq_users")) localStorage.setItem("qq_users",JSON.stringify(demoUsers));
+if(!localStorage.getItem("qq_services")) localStorage.setItem("qq_services",JSON.stringify(demoServices));
+if(!localStorage.getItem("qq_queues")) localStorage.setItem("qq_queues",JSON.stringify([]));
+let msg="";
+const get=(k)=>JSON.parse(localStorage.getItem(k)||"[]"),set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function currentUser(){const id=Number(sessionStorage.getItem("qq_session"));return get("qq_users").find(u=>u.id===id&&u.active)||null}
+function route(){return location.hash.replace(/^#\//,"")||"dashboard"}
+function go(r){location.hash="#/"+r}
+function badge(s){return `<span class="badge ${s}">${statuses[s]||s}</span>`}
+function render(){
+ const u=currentUser();
+ const r=route();
+ if(!u){
+   if(r==="register") renderRegister();
+   else renderLogin();
+   return;
+ }
+ let title="Басты бет",body="";
+ if(r==="dashboard") body=dashboard(u);
+ else if(r==="new") {title="Кезек алу";body=newQueue(u)}
+ else if(r==="my") {title="Менің кезектерім";body=myQueues(u)}
+ else if(r==="admin") {title="Әкімші панелі";body=admin(u)}
+ else if(r==="manager") {title="Кезектерді басқару";body=manager(u)}
+ else if(r==="employee") {title="Менің жұмыстарым";body=employee(u)}
+ else if(r==="moderator") {title="Модерация";body=moderator(u)}
+ else if(r==="profile") {title="Профиль";body=profile(u)}
+ else if(r.startsWith("queue/")) {title="Кезек мәліметі";body=queueDetail(u,Number(r.split("/")[1]))}
+ else body=`<div class="card"><div class="empty"><h2>404</h2>Бет табылмады</div></div>`;
+ document.getElementById("app").innerHTML=layout(u,title,body);
+}
+function renderLogin(){
+ document.getElementById("app").innerHTML=`<main class="auth"><div class="authbox">
+ <section class="authhero"><div><div class="brand"><span class="logo">Q</span><span>QazQueue</span></div><h1>Кезекті онлайн алыңыз</h1><p>Қызметті, күнді және бос уақытты таңдап, кезегіңізді алдын ала брондаңыз.</p></div>
+ <div class="demo"><strong>Тексеру аккаунттары</strong><br>admin / 1234<br>manager / 1234<br>employee / 1234<br>moderator / 1234<br>daniyar / 1234</div></section>
+ <section class="authpanel"><div class="brand" style="margin-bottom:30px"><span class="logo">Q</span><span>QazQueue</span></div><h2 style="font-size:30px;margin:0 0 8px">Жүйеге кіру</h2><p class="muted" style="margin:0 0 24px">Логин мен құпиясөзді енгізіңіз.</p>${msg?`<div class="alert alert-danger">${msg}</div>`:""}
+ <form onsubmit="login(event)"><div class="field"><label>Логин</label><input id="lu" value="daniyar" required></div><div class="field"><label>Құпиясөз</label><input id="lp" type="password" value="1234" required></div><button class="btn btn-primary" style="width:100%">Кіру</button></form>
+ <p class="muted text-center" style="margin:20px 0 0">Аккаунтыңыз жоқ па? <button class="btn" style="padding:0;background:transparent;color:var(--primary)" onclick="go('register')">Тіркелу</button></p></section>
+ </div></main>`;msg="";
+}
+function renderRegister(){
+ document.getElementById("app").innerHTML=`<main class="auth"><div class="authbox">
+ <section class="authhero"><div><div class="brand"><span class="logo">Q</span><span>QazQueue</span></div><h1>Жаңа аккаунт ашыңыз</h1><p>Тіркелгеннен кейін қызметті, күнді және уақытты таңдап, онлайн кезек ала аласыз.</p></div>
+ <div class="demo"><strong>Тіркелу тәртібі</strong><br>1. Аты-жөніңізді енгізіңіз<br>2. Email мен логин жазыңыз<br>3. Құпиясөз орнатыңыз<br>Жаңа аккаунтқа Клиент рөлі беріледі.</div></section>
+ <section class="authpanel"><div class="brand" style="margin-bottom:30px"><span class="logo">Q</span><span>QazQueue</span></div><h2 style="font-size:30px;margin:0 0 8px">Тіркелу</h2><p class="muted" style="margin:0 0 24px">Жаңа аккаунт мәліметтерін толтырыңыз.</p>${msg?`<div class="alert alert-danger">${msg}</div>`:""}
+ <form onsubmit="registerUser(event)"><div class="field"><label>Аты-жөні</label><input id="rf" placeholder="Мысалы: Данияр Несіпбай" required></div><div class="field"><label>Email</label><input id="re" type="email" placeholder="name@example.com" required></div><div class="field"><label>Логин</label><input id="ru" minlength="3" placeholder="Жаңа логин" required></div><div class="field"><label>Құпиясөз</label><input id="rp" type="password" minlength="4" placeholder="Кемінде 4 таңба" required></div><button class="btn btn-primary" style="width:100%">Тіркелу</button></form>
+ <p class="muted text-center" style="margin:20px 0 0">Аккаунтыңыз бар ма? <button class="btn" style="padding:0;background:transparent;color:var(--primary)" onclick="go('login')">Кіру</button></p></section>
+ </div></main>`;msg="";
+}
+function registerUser(e){
+ e.preventDefault();
+ const fullName=rf.value.trim(),email=re.value.trim().toLowerCase(),username=ru.value.trim().toLowerCase(),password=rp.value;
+ const users=get("qq_users");
+ if(users.some(x=>x.username.toLowerCase()===username)){msg="Бұл логин бұрын тіркелген.";renderRegister();return}
+ if(users.some(x=>(x.email||"").toLowerCase()===email)){msg="Бұл email бұрын тіркелген.";renderRegister();return}
+ const id=users.reduce((m,x)=>Math.max(m,x.id),0)+1;
+ users.push({id,username,password,fullName,email,role:"client",active:true});
+ set("qq_users",users);
+ msg="Тіркелу сәтті аяқталды. Енді жүйеге кіріңіз.";
+ go("login");
+ render();
+}
+function login(e){e.preventDefault();const name=lu.value.trim(),pass=lp.value;const u=get("qq_users").find(x=>x.username===name&&x.password===pass&&x.active);if(!u){msg="Логин немесе құпиясөз қате.";renderLogin();return}sessionStorage.setItem("qq_session",u.id);go("dashboard");render()}
+function logout(){sessionStorage.removeItem("qq_session");location.hash="#/login";render()}
+function layout(u,title,body){
+ let extra="";
+ if(u.role==="client")extra=`<button onclick="go('new')">Кезек алу</button><button onclick="go('my')">Менің кезектерім</button>`;
+ if(u.role==="admin")extra=`<button onclick="go('admin')">Әкімші панелі</button>`;
+ if(u.role==="manager")extra=`<button onclick="go('manager')">Кезектерді басқару</button>`;
+ if(u.role==="employee")extra=`<button onclick="go('employee')">Менің жұмыстарым</button>`;
+ if(u.role==="moderator")extra=`<button onclick="go('moderator')">Модерация</button>`;
+ return `<div class="layout"><aside class="sidebar"><div class="brand"><span class="logo">Q</span><span>QazQueue</span></div><div class="navtitle">Негізгі мәзір</div><nav class="nav"><button onclick="go('dashboard')">Басты бет</button>${extra}</nav><div class="navtitle">Аккаунт</div><nav class="nav"><button onclick="go('profile')">Профиль</button><button onclick="logout()">Шығу</button></nav><div class="userbox"><strong>${u.fullName}</strong><span>${roles[u.role]}</span></div></aside><main class="main"><header class="topbar"><h1>${title}</h1><span class="badge neutral">${roles[u.role]}</span></header><section class="content">${msg?`<div class="alert alert-success">${msg}</div>`:""}${body}</section></main></div>`;msg="";
+}
+function visibleQueues(u){const q=get("qq_queues");if(u.role==="client")return q.filter(x=>x.userId===u.id);if(u.role==="employee")return q.filter(x=>x.employeeId===u.id);return q}
+function dashboard(u){
+ const q=visibleQueues(u),s=get("qq_services"),users=get("qq_users");
+ const stat=x=>q.filter(a=>a.status===x).length;
+ const rows=q.slice().reverse().slice(0,6).map(a=>{const sv=s.find(x=>x.id===a.serviceId),cl=users.find(x=>x.id===a.userId);return `<tr><td><button class="btn btn-light" onclick="go('queue/${a.id}')">${a.queueNumber}</button></td><td>${sv?.name||"-"}</td><td>${cl?.fullName||"-"}</td><td>${a.date} ${a.time}</td><td>${badge(a.status)}</td></tr>`}).join("");
+ return `<div class="hero"><div><h2>Қош келдіңіз, ${u.fullName}!</h2><p>Онлайн кезек алыңыз, өтінім күйін бақылаңыз және жүйені өз рөліңізге сай басқарыңыз.</p></div>${u.role==="client"?`<button class="btn btn-light" onclick="go('new')">+ Жаңа кезек алу</button>`:""}</div>
+ <div class="grid grid-4 mt"><div class="card stat"><span>Барлық кезек</span><strong>${q.length}</strong></div><div class="card stat"><span>Күтілуде</span><strong>${stat("pending")}</strong></div><div class="card stat"><span>Расталған</span><strong>${stat("approved")}</strong></div><div class="card stat"><span>Аяқталған</span><strong>${stat("completed")}</strong></div></div>
+ <div class="card mt"><div class="cardhead"><h3>Соңғы кезектер</h3></div>${rows?`<div class="tablewrap"><table><thead><tr><th>Кезек</th><th>Қызмет</th><th>Клиент</th><th>Уақыты</th><th>Күйі</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">Әзірге кезек жоқ.</div>`}</div>`;
+}
+function newQueue(u){
+ if(u.role!=="client")return `<div class="empty">Қолжетімділік жоқ</div>`;
+ const opts=get("qq_services").filter(x=>x.active).map(x=>`<option value="${x.id}">${x.name} — ${x.department}</option>`).join("");
+ return `<h2 class="page-title">Онлайн кезек алу</h2><p class="muted">Қызметті, күнді және уақытты таңдаңыз.</p><div class="grid grid-2 mt"><div class="card"><div class="cardhead"><h3>Кезек мәліметі</h3></div><div class="cardbody"><form class="formgrid" onsubmit="createQueue(event)"><div class="field full"><label>Қызмет</label><select id="qs" required><option value="">Таңдаңыз</option>${opts}</select></div><div class="field"><label>Күні</label><input id="qd" type="date" required></div><div class="field"><label>Уақыты</label><select id="qt" required>${["09:00","09:30","10:00","10:30","11:00","14:00","14:30","15:00","16:00"].map(t=>`<option>${t}</option>`).join("")}</select></div><div class="field full"><label>Ескерту</label><textarea id="qn"></textarea></div><div class="full"><button class="btn btn-primary">Кезекті растау</button></div></form></div></div>
+ <div class="card"><div class="cardhead"><h3>Қалай жұмыс істейді?</h3></div><div class="cardbody"><div class="service"><strong>1. Қызметті таңдаңыз</strong><span class="muted">Қажетті бөлімді белгілеңіз.</span></div><div class="service"><strong>2. Уақытты таңдаңыз</strong><span class="muted">Ыңғайлы күн мен уақытты таңдаңыз.</span></div><div class="service"><strong>3. Нөмірді алыңыз</strong><span class="muted">Жеке кезек нөмірі жасалады.</span></div></div></div></div>`;
+}
+function createQueue(e){e.preventDefault();const u=currentUser(),q=get("qq_queues"),id=(q.reduce((m,x)=>Math.max(m,x.id),0)+1);const obj={id,userId:u.id,serviceId:Number(qs.value),employeeId:null,date:qd.value,time:qt.value,notes:qn.value,status:"pending",queueNumber:"Q-"+String(id).padStart(3,"0")};q.push(obj);set("qq_queues",q);msg="Кезек сәтті алынды.";go("queue/"+id);render()}
+function myQueues(u){
+ const s=get("qq_services"),q=get("qq_queues").filter(x=>x.userId===u.id).reverse();
+ const rows=q.map(a=>{const sv=s.find(x=>x.id===a.serviceId);return `<tr><td>${a.queueNumber}</td><td>${sv?.name||"-"}</td><td>${a.date} ${a.time}</td><td>${badge(a.status)}</td><td><button class="btn btn-light" onclick="go('queue/${a.id}')">Ашу</button></td></tr>`}).join("");
+ return `<h2 class="page-title">Менің кезектерім</h2><div class="card mt"><div class="cardhead"><h3>Кезектер тізімі</h3><button class="btn btn-primary" onclick="go('new')">+ Жаңа кезек</button></div>${rows?`<div class="tablewrap"><table><thead><tr><th>Кезек №</th><th>Қызмет</th><th>Уақыты</th><th>Күйі</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">Кезек жоқ.</div>`}</div>`;
+}
+function queueDetail(u,id){
+ const a=get("qq_queues").find(x=>x.id===id);if(!a)return `<div class="empty">Кезек табылмады</div>`;const sv=get("qq_services").find(x=>x.id===a.serviceId),cl=get("qq_users").find(x=>x.id===a.userId),emp=get("qq_users").find(x=>x.id===a.employeeId);
+ return `<h2 class="page-title">Кезек мәліметі</h2><div class="grid grid-2 mt"><div class="ticket"><div class="muted">КЕЗЕК НӨМІРІ</div><div class="ticketnum">${a.queueNumber}</div>${badge(a.status)}<div class="muted mt">${a.date} · ${a.time}</div></div><div class="card"><div class="cardbody"><p><b>Қызмет:</b> ${sv?.name||"-"}</p><p><b>Клиент:</b> ${cl?.fullName||"-"}</p><p><b>Қызметкер:</b> ${emp?.fullName||"Тағайындалмаған"}</p><p><b>Ескерту:</b> ${a.notes||"Жоқ"}</p></div></div></div>${u.role==="client"&&["pending","approved"].includes(a.status)?`<div class="mt"><button class="btn btn-danger" onclick="cancelQueue(${a.id})">Кезектен бас тарту</button></div>`:""}`;
+}
+function cancelQueue(id){const q=get("qq_queues"),a=q.find(x=>x.id===id);a.status="cancelled";set("qq_queues",q);msg="Кезек тоқтатылды.";go("my");render()}
+function admin(u){
+ if(u.role!=="admin")return `<div class="empty">Қолжетімділік жоқ</div>`;
+ const users=get("qq_users"),services=get("qq_services");
+ const ur=users.map(x=>`<tr><td>${x.fullName}<br><span class="muted">@${x.username}</span></td><td>${roles[x.role]}</td><td>${x.active?'<span class="badge completed">Белсенді</span>':'<span class="badge cancelled">Бұғатталған</span>'}</td><td>${x.id!==u.id?`<button class="btn btn-danger" onclick="toggleUser(${x.id})">Қосу/өшіру</button>`:"Өз аккаунтыңыз"}</td></tr>`).join("");
+ const sr=services.map(x=>`<tr><td>${x.name}</td><td>${x.department}</td><td>${x.active?'<span class="badge completed">Белсенді</span>':'<span class="badge cancelled">Өшірулі</span>'}</td><td><button class="btn btn-light" onclick="toggleService(${x.id})">Қосу/өшіру</button></td></tr>`).join("");
+ return `<h2 class="page-title">Әкімші панелі</h2><div class="grid grid-3 mt"><div class="card stat"><span>Пайдаланушылар</span><strong>${users.length}</strong></div><div class="card stat"><span>Қызметтер</span><strong>${services.length}</strong></div><div class="card stat"><span>Кезектер</span><strong>${get("qq_queues").length}</strong></div></div><div class="card mt"><div class="cardhead"><h3>Пайдаланушылар</h3></div><div class="tablewrap"><table><thead><tr><th>Пайдаланушы</th><th>Рөл</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody>${ur}</tbody></table></div></div><div class="card mt"><div class="cardhead"><h3>Қызметтер</h3></div><div class="tablewrap"><table><thead><tr><th>Қызмет</th><th>Бөлім</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody>${sr}</tbody></table></div></div>`;
+}
+function toggleUser(id){const a=get("qq_users"),u=a.find(x=>x.id===id);u.active=!u.active;set("qq_users",a);render()}
+function toggleService(id){const a=get("qq_services"),s=a.find(x=>x.id===id);s.active=!s.active;set("qq_services",a);render()}
+function manager(u){
+ if(u.role!=="manager")return `<div class="empty">Қолжетімділік жоқ</div>`;
+ const q=get("qq_queues"),sv=get("qq_services"),us=get("qq_users"),emps=us.filter(x=>x.role==="employee"&&x.active);
+ const rows=q.map(a=>{const s=sv.find(x=>x.id===a.serviceId),cl=us.find(x=>x.id===a.userId);return `<tr><td>${a.queueNumber}</td><td>${cl?.fullName||"-"}</td><td>${s?.name||"-"}</td><td><select id="st${a.id}">${Object.entries(statuses).map(([k,v])=>`<option value="${k}" ${a.status===k?"selected":""}>${v}</option>`).join("")}</select><select id="em${a.id}" style="margin-top:8px"><option value="">Қызметкер жоқ</option>${emps.map(e=>`<option value="${e.id}" ${a.employeeId===e.id?"selected":""}>${e.fullName}</option>`).join("")}</select></td><td><button class="btn btn-primary" onclick="saveManager(${a.id})">Сақтау</button></td></tr>`}).join("");
+ return `<h2 class="page-title">Кезектерді басқару</h2><div class="card mt">${rows?`<div class="tablewrap"><table><thead><tr><th>Кезек</th><th>Клиент</th><th>Қызмет</th><th>Күйі және қызметкер</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">Кезек жоқ.</div>`}</div>`;
+}
+function saveManager(id){const q=get("qq_queues"),a=q.find(x=>x.id===id);a.status=document.getElementById("st"+id).value;a.employeeId=Number(document.getElementById("em"+id).value)||null;set("qq_queues",q);msg="Кезек жаңартылды.";render()}
+function employee(u){
+ if(u.role!=="employee")return `<div class="empty">Қолжетімділік жоқ</div>`;
+ const q=get("qq_queues").filter(x=>x.employeeId===u.id),sv=get("qq_services"),us=get("qq_users");
+ const rows=q.map(a=>{const s=sv.find(x=>x.id===a.serviceId),cl=us.find(x=>x.id===a.userId);return `<tr><td>${a.queueNumber}</td><td>${cl?.fullName||"-"}</td><td>${s?.name||"-"}</td><td>${badge(a.status)}</td><td><div class="actions"><button class="btn btn-primary" onclick="empStatus(${a.id},'in_progress')">Бастау</button><button class="btn btn-light" onclick="empStatus(${a.id},'completed')">Аяқтау</button></div></td></tr>`}).join("");
+ return `<h2 class="page-title">Менің жұмыстарым</h2><div class="card mt">${rows?`<div class="tablewrap"><table><thead><tr><th>Кезек</th><th>Клиент</th><th>Қызмет</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">Сізге жұмыс тағайындалмаған.</div>`}</div>`;
+}
+function empStatus(id,s){const q=get("qq_queues"),a=q.find(x=>x.id===id);a.status=s;set("qq_queues",q);msg="Күй жаңартылды.";render()}
+function moderator(u){
+ if(u.role!=="moderator")return `<div class="empty">Қолжетімділік жоқ</div>`;
+ const clients=get("qq_users").filter(x=>x.role==="client"),rows=clients.map(x=>`<tr><td>${x.fullName}<br><span class="muted">@${x.username}</span></td><td>${x.active?'<span class="badge completed">Белсенді</span>':'<span class="badge cancelled">Бұғатталған</span>'}</td><td><button class="btn btn-danger" onclick="toggleUser(${x.id})">Қосу/өшіру</button></td></tr>`).join("");
+ return `<h2 class="page-title">Модерация</h2><div class="card mt"><div class="cardhead"><h3>Клиенттер</h3></div><div class="tablewrap"><table><thead><tr><th>Клиент</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function profile(u){return `<h2 class="page-title">Профиль</h2><div class="grid grid-2 mt"><div class="card"><div class="cardbody"><div class="logo" style="width:70px;height:70px;font-size:28px">${u.fullName[0]}</div><h3>${u.fullName}</h3><p class="muted">@${u.username}</p><span class="badge neutral">${roles[u.role]}</span></div></div><div class="card"><div class="cardhead"><h3>Профиль мәліметі</h3></div><div class="cardbody"><div class="field"><label>Аты-жөні</label><input value="${u.fullName}"></div><div class="field"><label>Рөл</label><input value="${roles[u.role]}" disabled></div><button class="btn btn-primary" onclick="msg='Демонстрациялық нұсқада сақталды.';render()">Сақтау</button></div></div></div>`}
+addEventListener("hashchange",render);addEventListener("DOMContentLoaded",()=>{if(!location.hash)location.hash="#/login";render()});
+</script>
+</body>
+</html>
